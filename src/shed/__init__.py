@@ -13,13 +13,13 @@ import textwrap
 import warnings
 from operator import attrgetter
 from re import Match
-from typing import Any, FrozenSet, Tuple
+from typing import Any
 
 import black
 from black.mode import TargetVersion
 from black.parsing import lib2to3_parse
 
-__version__ = "2025.6.1"
+__version__ = "2025.10.1"
 __all__ = ["shed", "docshed"]
 
 # Conditionally imported in refactor mode to reduce startup latency in the common case
@@ -29,7 +29,7 @@ _run_codemods: Any = None
 _version_map = {
     k: (int(k.name[2]), int(k.name[3:]))
     for k in TargetVersion
-    if k.value >= TargetVersion.PY39.value
+    if k.value >= TargetVersion.PY310.value
 }
 _default_min_version = min(_version_map.values())
 _SUGGESTIONS = (
@@ -139,8 +139,8 @@ def shed(
     *,
     refactor: bool = False,
     is_pyi: bool = False,
-    first_party_imports: FrozenSet[str] = frozenset(),
-    min_version: Tuple[int, int] = _default_min_version,
+    first_party_imports: frozenset[str] = frozenset(),
+    min_version: tuple[int, int] = _default_min_version,
     _location: str = "string passed to shed.shed()",
     _remove_unused_imports: bool = True,
 ) -> str:
@@ -269,8 +269,8 @@ def docshed(
     source: str,
     *,
     refactor: bool = False,
-    first_party_imports: FrozenSet[str] = frozenset(),
-    min_version: Tuple[int, int] = _default_min_version,
+    first_party_imports: frozenset[str] = frozenset(),
+    min_version: tuple[int, int] = _default_min_version,
     _location: str = "string passed to shed.docshed()",
 ) -> str:
     """Process Python code blocks embedded in documentation."""
